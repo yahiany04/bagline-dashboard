@@ -1,0 +1,62 @@
+{
+  "runs": [
+    {
+      "mode": "UDP",
+      "board_1": {
+        "tx_bytes": 148800,
+        "tx_messages": 124,
+        "rx_bytes": 4000,
+        "rx_messages": 125,
+        "missed_ticks": 1,
+        "seconds": 24.99520376,
+        "goodput_kB_s": 0.16003070182613308,
+        "submitted_msg_s": 4.960951756610125
+      },
+      "board_2": {
+        "tx_bytes": 4000,
+        "tx_messages": 125,
+        "rx_bytes": 150000,
+        "rx_messages": 125,
+        "missed_ticks": 0,
+        "seconds": 25.020038848,
+        "goodput_kB_s": 5.995194528324659,
+        "submitted_msg_s": 4.9959954402705495
+      },
+      "approx_delivery_a_to_b": 1.0080645161290323,
+      "approx_delivery_b_to_a": 1.0,
+      "captured_frames": 249,
+      "captured_ethernet_bytes": 167242,
+      "approx_payload_efficiency": 0.9208213247868359
+    },
+    {
+      "mode": "TCP",
+      "board_1": {
+        "tx_bytes": 150000,
+        "tx_messages": 125,
+        "rx_bytes": 4000,
+        "rx_messages": 125,
+        "missed_ticks": 0,
+        "seconds": 25.021651568,
+        "goodput_kB_s": 0.15986154987129506,
+        "submitted_msg_s": 4.995673433477971
+      },
+      "board_2": {
+        "tx_bytes": 4000,
+        "tx_messages": 125,
+        "rx_bytes": 150000,
+        "rx_messages": 125,
+        "missed_ticks": 0,
+        "seconds": 25.02794256,
+        "goodput_kB_s": 5.993301272783486,
+        "submitted_msg_s": 4.994417727319572
+      },
+      "approx_delivery_a_to_b": 1.0,
+      "approx_delivery_b_to_a": 1.0,
+      "captured_frames": 411,
+      "captured_ethernet_bytes": 185126,
+      "approx_payload_efficiency": 0.8318658643302399
+    }
+  ],
+  "failure_checks": {},
+  "baggage_workflow": null
+}

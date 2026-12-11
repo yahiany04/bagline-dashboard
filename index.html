@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6fa">
+  <title>Bagline · Baggage loading desk</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="identity" href="./" aria-label="Bagline home"><span class="logo" aria-hidden="true"><i class="case"></i></span>Bagline<span class="brand-dot">.</span></a>
+      <nav aria-label="Dashboard sections"><a href="#loading">Loading desk</a><a href="#network">Network lab</a></nav>
+      <span class="system"><i class="dot" id="system-dot"></i><span id="system-status">Connecting</span></span>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="loading-desk" id="loading" aria-labelledby="title">
+      <div class="hero-copy">
+        <div>
+          <div class="flight-meta"><span class="flight mono" id="flight-label">FLIGHT DESK</span><span class="chip" id="manifest-state">Waiting for manifest</span></div>
+          <h1 id="title">Baggage loading</h1>
+          <p id="flight-summary">Publish a manifest to start confirming bags.</p>
+        </div>
+        <div class="flight-progress">
+          <span id="progress-label">No manifest</span>
+          <progress id="progress" value="0" max="1" aria-label="Bags confirmed at the gate"></progress>
+        </div>
+      </div>
+      <div class="apron">
+        <section class="conveyor" aria-labelledby="ramp-title">
+          <div class="zone-head"><h2 id="ramp-title">On the ramp</h2><span id="pending-count" class="zone-count">0</span></div>
+          <div id="bags" class="bags" aria-label="Bags waiting for loading confirmation"></div>
+          <p id="empty" class="zone-empty">Publish a manifest to add bags.</p>
+        </section>
+        <div class="apron-path" aria-hidden="true"><i></i><i></i><i></i><b>›</b></div>
+        <section class="aircraft" aria-labelledby="cargo-title">
+          <div class="airframe">
+            <div class="windows" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><i></i></div>
+            <div class="cargo">
+              <div class="zone-head"><h2 id="cargo-title">On board</h2><span id="loaded-count" class="zone-count">0</span></div>
+              <div id="loaded-bags" class="bags" aria-label="Bags confirmed on board"></div>
+              <p id="hold-empty" class="zone-empty">Waiting for the first confirmation.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+      <section class="scan-dock" aria-label="Scan and verify baggage">
+        <div class="scanner">
+          <div class="section-head"><h2 id="scanner-title">Ramp scanner</h2><span class="scanner-mark" aria-hidden="true"></span></div>
+          <form id="scan-form">
+            <label for="tag-input" class="sr-only">Bag tag</label>
+            <input id="tag-input" required maxlength="24" autocomplete="off" autocapitalize="characters" placeholder="Scan or enter a bag tag" aria-describedby="scan-help">
+            <button type="submit" id="scan-submit" disabled>Confirm loading</button>
+          </form>
+          <p class="hint" id="scan-help">Pick a bag above, type its tag, or use a barcode reader.</p>
+          <p class="feedback" id="notice" role="status"></p>
+        </div>
+        <div class="bag-details" aria-labelledby="selected-tag">
+          <div class="section-head"><h2 id="selected-tag">Bag status</h2></div>
+          <p id="bag-details-empty" class="hint">Select a bag to follow its confirmation.</p>
+          <ol id="bag-steps" hidden>
+            <li id="step-manifest">On manifest</li><li id="step-ramp">Saved at ramp</li><li id="step-gate">Confirmed at gate</li>
+          </ol>
+        </div>
+      </section>
+      <details id="manifest-editor" class="manifest-editor">
+        <summary>Set flight manifest</summary>
+        <form id="manifest-form" class="manifest-form">
+          <label>Flight code<input id="flight-input" required maxlength="12" placeholder="BL217" autocomplete="off"></label>
+          <label>Bag tags<textarea id="tags-input" required rows="2" maxlength="624" placeholder="BAG-001&#10;BAG-002&#10;BAG-003"></textarea></label>
+          <button type="submit" id="manifest-submit">Publish manifest</button>
+        </form>
+      </details>
+    </section>
+
+    <section class="network" id="network" aria-labelledby="network-title">
+      <div class="network-header">
+        <div><h2 id="network-title">Network lab</h2><p>Two QEMU ARM Linux boards · vSomeIP over Ethernet</p></div>
+        <div class="transport-control">
+          <span id="active-mode" class="mode-label">Waiting for data</span>
+          <div class="segments" aria-label="Transport">
+            <button data-mode="udp" type="button" aria-pressed="false">UDP</button>
+            <button data-mode="tcp" type="button" aria-pressed="false">TCP</button>
+          </div>
+        </div>
+      </div>
+      <p class="feedback" id="transport-notice" role="status"></p>
+      <div class="topology" aria-label="Live board connection">
+        <article class="board" id="board-1">
+          <div class="board-header"><span>Board 1</span><span class="chip board-status"><i class="dot"></i><b>Waiting</b></span></div>
+          <h3>Gate desk</h3>
+          <p class="mono address">192.168.77.11</p>
+          <div class="board-state"><span>Process A</span><strong data-field="process">—</strong></div>
+          <div class="board-state"><span>vSomeIP routing</span><strong data-field="routing">—</strong></div>
+          <div class="board-state"><span>Ramp discovery</span><strong data-field="service">—</strong></div>
+        </article>
+        <section class="link" aria-label="Ethernet transport">
+          <div class="link-title"><i class="dot" id="link-dot"></i> Ethernet <span class="mono">:30509</span></div>
+          <div class="lane lane-a" id="lane-a"><span>Manifest updates</span><span class="track"><i></i><i></i><i></i></span><b aria-hidden="true">→</b></div>
+          <div class="lane lane-b" id="lane-b"><span>Loading confirmations</span><span class="track"><i></i><i></i><i></i></span><b aria-hidden="true">←</b></div>
+          <div class="mono link-foot">Discovery · UDP :30490</div>
+        </section>
+        <article class="board" id="board-2">
+          <div class="board-header"><span>Board 2</span><span class="chip board-status"><i class="dot"></i><b>Waiting</b></span></div>
+          <h3>Ramp station</h3>
+          <p class="mono address">192.168.77.12</p>
+          <div class="board-state"><span>Process B</span><strong data-field="process">—</strong></div>
+          <div class="board-state"><span>vSomeIP routing</span><strong data-field="routing">—</strong></div>
+          <div class="board-state"><span>Manifest service</span><strong data-field="service">—</strong></div>
+        </article>
+      </div>
+      <div class="charts" aria-label="Last 60 seconds of application throughput">
+        <article class="chart-panel" id="chart-0">
+          <header><div><h3>Throughput A</h3><span>Gate desk → Ramp station</span></div><span class="trace-key"><i></i> Delivered</span></header>
+          <div class="headline-rate"><strong data-field="goodput">0.0</strong><span>kB/s</span></div>
+          <canvas data-field="chart" aria-label="Delivered request throughput for the last 60 seconds" role="img"></canvas>
+          <div class="chart-footer"><div><span>Submitted</span><strong data-field="submitted">0.0 kB/s</strong></div><div><span>Received</span><strong data-field="messages">0 msg/s</strong></div><div><span>Delivery</span><strong data-field="ratio">—</strong></div></div>
+        </article>
+        <article class="chart-panel reply-chart" id="chart-1">
+          <header><div><h3>Throughput B</h3><span>Ramp station → Gate desk</span></div><span class="trace-key"><i></i> Delivered</span></header>
+          <div class="headline-rate"><strong data-field="goodput">0.0</strong><span>kB/s</span></div>
+          <canvas data-field="chart" aria-label="Delivered reply throughput for the last 60 seconds" role="img"></canvas>
+          <div class="chart-footer"><div><span>Submitted</span><strong data-field="submitted">0.0 kB/s</strong></div><div><span>Received</span><strong data-field="messages">0 msg/s</strong></div><div><span>Delivery</span><strong data-field="ratio">—</strong></div></div>
+        </article>
+      </div>
+      <section class="comparison card" id="comparison" aria-labelledby="comparison-title" hidden>
+        <div class="section-head"><div><h3 id="comparison-title">Recorded TCP / UDP comparison</h3><p>Payload throughput and its share of captured Ethernet bytes</p></div></div>
+        <div class="comparison-grid" id="comparison-results"></div>
+      </section>
+      <footer class="page-footer mono"><span>SOME/IP 0x1234 · Method 0x0001</span><span id="last-update">Waiting for live counters</span></footer>
+    </section>
+  </main>
+</body>
+</html>
